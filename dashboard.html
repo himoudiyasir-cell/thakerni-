@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ذِكْر - لوحة التحكم</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366F1;
+      --primary-dark: #4F46E5;
+      --secondary: #EC4899;
+      --accent: #F59E0B;
+      --success: #10B981;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-light: #334155;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --border: #475569;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      padding-bottom: 80px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+      gap: 15px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .header-title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .header-logo {
+      font-size: 28px;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+    }
+
+    .logout-btn:active {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(0.95);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 15px;
+      margin-top: 20px;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    /* بطاقات الأغراض */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .item-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      height: 120px;
+    }
+
+    .item-card:active {
+      transform: scale(0.98);
+    }
+
+    .item-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .item-image {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-light);
+    }
+
+    .item-content {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .category-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .item-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    /* زر الإضافة العائم */
+    .fab-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+      flex-direction: column-reverse;
+    }
+
+    .fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fab-add {
+      background: linear-gradient(135deg, var(--secondary) 0%, #D91E63 100%);
+      color: white;
+      font-weight: bold;
+    }
+
+    .fab-add:active {
+      transform: scale(0.92);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .fab-add:hover {
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+    }
+
+    .fab-quick {
+      width: 48px;
+      height: 48px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      transform: translateY(10px);
+    }
+
+    .fab-container.open .fab-quick {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .fab-quick:active {
+      transform: scale(0.92);
+    }
+
+    /* الفلاتر والبحث */
+    .search-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 15px 0;
+      background: var(--bg);
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-light);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-btn {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 16px;
+    }
+
+    .filter-btn:active {
+      background: var(--surface-light);
+      border-color: var(--primary);
+    }
+
+    /* حالة التحميل */
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* تحسينات الهاتف */
+    @media (max-width: 480px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+
+      .header-title h1 {
+        font-size: 20px;
+      }
+
+      .user-badge {
+        max-width: 100px;
+        font-size: 12px;
+      }
+
+      .container {
+        padding: 15px;
+      }
+
+      .fab-container {
+        bottom: 15px;
+        right: 15px;
+      }
+
+      .item-card {
+        height: 110px;
+      }
+
+      .item-image {
+        width: 110px;
+        height: 110px;
+      }
+
+      .item-content {
+        padding: 12px;
+      }
+
+      .item-name {
+        font-size: 15px;
+      }
+    }
+
+    /* Safe Area для devices مثل iPhone X+ */
+    @supports (padding: max(0px)) {
+      .app-header {
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+
+      body {
+        padding-bottom: max(80px, calc(80px + env(safe-area-inset-bottom)));
+      }
+
+      .fab-container {
+        bottom: max(20px, env(safe-area-inset-bottom));
+        right: max(20px, env(safe-area-inset-right));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-title">
+        <span class="header-logo">📸</span>
+        <h1>ذِكْر</h1>
+      </div>
+      <div class="user-menu">
+        <div class="user-badge" id="usernameDisplay">المستخدم</div>
+        <button class="logout-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        class="search-input" 
+        id="searchInput" 
+        placeholder="ابحث عن أغراض..."
+        onkeyup="filterItems()"
+      >
+      <button class="filter-btn" id="filterBtn" onclick="toggleFilterMenu()" title="الفلاتر">🔍</button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>جاري التحميل...</p>
+    </div>
+
+    <div id="itemsList" class="items-grid">
+      <!-- سيتم ملؤها بالجافاسكريبت -->
+    </div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">📭</div>
+      <h3>لا توجد أغراض مسجلة</h3>
+      <p>ابدأ بإضافة أول غرض لك</p>
+    </div>
+  </div>
+
+  <div class="fab-container" id="fabContainer">
+    <button class="fab fab-add" onclick="goToAddItem()">+</button>
+    <button class="fab fab-quick" onclick="quickCapture()" title="التقط صورة سريعة">📷</button>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    let allItems = [];
+
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      
+      if (!token || !user) {
+        window.location.href = 'index.html';
+        return null;
+      }
+      
+      return JSON.parse(user);
+    }
+
+    const user = checkAuth();
+    if (user) {
+      document.getElementById('usernameDisplay').textContent = user.username;
+    }
+
+    async function loadItems() {
+      const loading = document.getElementById('loading');
+      const itemsList = document.getElementById('itemsList');
+      const emptyState = document.getElementById('emptyState');
+
+      loading.classList.remove('hidden');
+
+      try {
+        const res = await fetch(`${API_URL}/items/user/${user.id}`);
+        allItems = await res.json();
+
+        loading.classList.add('hidden');
+
+        if (allItems.length === 0) {
+          itemsList.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        renderItems(allItems);
+
+      } catch (err) {
+        loading.classList.add('hidden');
+        console.error('خطأ في جلب الأغراض:', err);
+        itemsList.innerHTML = '<p style="text-align: center; color: #ef4444;">خطأ في تحميل الأغراض</p>';
+      }
+    }
+
+    function renderItems(items) {
+      const itemsList = document.getElementById('itemsList');
+      
+      if (items.length === 0) {
+        itemsList.innerHTML = '';
+        document.getElementById('emptyState').classList.remove('hidden');
+        return;
+      }
+
+      itemsList.innerHTML = items.map(item => `
+        <div class="item-card" onclick="viewItem(${item.id})">
+          ${item.photo_path ? `<img src="http://localhost:3000${item.photo_path}" class="item-image" alt="${item.name}">` : `<div class="item-image" style="display: flex; align-items: center; justify-content: center; background: var(--surface-light); color: var(--text-muted);">📷</div>`}
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-name">${escapeHtml(item.name)}</h3>
+              ${item.category ? `<span class="category-badge">${escapeHtml(item.category)}</span>` : ''}
+            </div>
+            <div>
+              ${item.description ? `<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">${escapeHtml(item.description)}</p>` : ''}
+              <div class="item-meta">
+                <span>📅 ${new Date(item.created_at).toLocaleDateString('ar-SA', { 
+                  month: 'short', 
+                  day: 'numeric' 
+                })}</span>
+                ${item.location_name ? `<span class="item-location">📍 ${escapeHtml(item.location_name)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterItems() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = allItems.filter(item => 
+        item.name.toLowerCase().includes(searchTerm) ||
+        (item.category && item.category.toLowerCase().includes(searchTerm)) ||
+        (item.description && item.description.toLowerCase().includes(searchTerm))
+      );
+      renderItems(filtered);
+    }
+
+    function toggleFilterMenu() {
+      document.getElementById('fabContainer').classList.toggle('open');
+    }
+
+    function viewItem(id) {
+      // سيتم إضافة صفحة تفاصيل الغرض
+      alert('عرض تفاصيل الغرض رقم: ' + id);
+    }
+
+    function goToAddItem() {
+      window.location.href = 'add-item.html';
+    }
+
+    function quickCapture() {
+      // فتح الكاميرا مباشرة
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.capture = 'environment';
+      input.onchange = (e) => {
+        // حفظ الصورة وإعادة التوجيه
+        sessionStorage.setItem('quickPhoto', 'true');
+        window.location.href = 'add-item.html';
+      };
+      input.click();
+    }
+
+    function logout() {
+      if (confirm('هل تريد تسجيل الخروج؟')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // التحميل عند فتح الصفحة
+    loadItems();
+
+    // إعادة تحميل الأغراض كل 10 ثوان
+    setInterval(loadItems, 10000);
+  </script>
+</body>
+</html>

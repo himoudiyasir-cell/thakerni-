@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ذِكْر - تفاصيل الغرض</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366F1;
+      --primary-dark: #4F46E5;
+      --secondary: #EC4899;
+      --accent: #F59E0B;
+      --success: #10B981;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-light: #334155;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --border: #475569;
+      --danger: #EF4444;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .detail-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .back-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0.95);
+    }
+
+    .detail-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .detail-container {
+      flex: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.1);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.1);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* صورة الغرض */
+    .item-image-large {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+
+    /* معلومات الغرض */
+    .item-info {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .item-name {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(99, 102, 241, 0.1);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .category-badge {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* قسم الوصف */
+    .description-section {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .description-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .description-empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* قسم الموقع */
+    .location-section {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .location-text {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .location-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .location-link:hover {
+      color: var(--secondary);
+    }
+
+    /* معلومات إضافية */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .info-card-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .info-card-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* القائمة المنسدلة */
+    .dropdown-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      z-index: 200;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .dropdown-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      width: 100%;
+      padding: 16px;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .dropdown-header {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dropdown-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .dropdown-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn:active {
+      background: var(--surface-light);
+      border-color: var(--primary);
+    }
+
+    .action-btn.danger {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .action-btn.danger:active {
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .action-icon {
+      font-size: 24px;
+    }
+
+    .action-label {
+      font-size: 12px;
+    }
+
+    /* الأزرار الرئيسية */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:active {
+      background: var(--surface-light);
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal للحذف */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      animation: scaleUp 0.3s ease-out;
+    }
+
+    @keyframes scaleUp {
+      from { transform: scale(0.9); }
+      to { transform: scale(1); }
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .modal-message {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .modal-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-btn-cancel {
+      background: var(--surface-light);
+      color: var(--text);
+    }
+
+    .modal-btn-delete {
+      background: var(--danger);
+      color: white;
+    }
+
+    /* تحسينات الهاتف */
+    @media (max-width: 480px) {
+      .detail-container {
+        padding: 15px;
+      }
+
+      .item-image-large {
+        height: 250px;
+      }
+
+      .item-name {
+        font-size: 22px;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @supports (padding: max(0px)) {
+      .detail-header {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .detail-container {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+
+      .action-buttons {
+        padding-bottom: max(15px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="detail-page">
+    <header class="detail-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h2>تفاصيل الغرض</h2>
+      <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    </header>
+
+    <div class="detail-container">
+      <div id="alert" class="alert hidden"></div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>جاري التحميل...</p>
+      </div>
+
+      <div id="content" class="hidden">
+        <!-- صورة الغرض -->
+        <img id="itemImage" class="item-image-large" alt="صورة الغرض">
+
+        <!-- معلومات الغرض -->
+        <div class="item-info">
+          <h1 class="item-name" id="itemName">-</h1>
+          
+          <div class="item-meta">
+            <span class="meta-item">
+              📅 <span id="createdDate">-</span>
+            </span>
+            <span id="categoryBadge" class="category-badge hidden">
+              <span id="categoryName">-</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- قسم الوصف -->
+        <div id="descriptionSection" class="description-section hidden">
+          <div class="section-title">الوصف</div>
+          <p class="description-text" id="descriptionText">-</p>
+        </div>
+
+        <!-- قسم الموقع -->
+        <div id="locationSection" class="location-section hidden">
+          <div class="section-title">📍 موقع الغرض</div>
+          <div class="location-text" id="locationText">-</div>
+          <a id="mapLink" class="location-link" target="_blank">فتح في الخريطة 🗺️</a>
+        </div>
+
+        <!-- معلومات إضافية -->
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-label">حالة الغرض</div>
+            <div class="info-card-value">✓ موجود</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">عمر الإدخال</div>
+            <div class="info-card-value" id="itemAge">-</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأزرار -->
+      <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="goBack()">← رجوع</button>
+        <button class="btn btn-primary" onclick="editItem()">✏️ تحرير</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- القائمة المنسدلة -->
+  <div id="dropdownMenu" class="dropdown-menu hidden" onclick="closeMenu(event)">
+    <div class="dropdown-content" onclick="event.stopPropagation()">
+      <div class="dropdown-header">
+        <span>الخيارات</span>
+        <button class="dropdown-close" onclick="closeMenu()">×</button>
+      </div>
+      
+      <div class="dropdown-actions">
+        <button class="action-btn" onclick="shareItem()">
+          <span class="action-icon">📤</span>
+          <span class="action-label">مشاركة</span>
+        </button>
+        <button class="action-btn" onclick="copyLocation()">
+          <span class="action-icon">📍</span>
+          <span class="action-label">نسخ الموقع</span>
+        </button>
+        <button class="action-btn" onclick="editItem()">
+          <span class="action-icon">✏️</span>
+          <span class="action-label">تحرير</span>
+        </button>
+        <button class="action-btn danger" onclick="deleteConfirm()">
+          <span class="action-icon">🗑️</span>
+          <span class="action-label">حذف</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal تأكيد الحذف -->
+  <div id="deleteModal" class="modal hidden" onclick="cancelDelete()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-title">⚠️ حذف الغرض</div>
+      <div class="modal-message">هل أنت متأكد من رغبتك في حذف هذا الغرض؟ لا يمكن التراجع عن هذا الإجراء.</div>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-cancel" onclick="cancelDelete()">إلغاء</button>
+        <button class="modal-btn modal-btn-delete" onclick="confirmDelete()">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    const params = new URLSearchParams(window.location.search);
+    const itemId = params.get('id');
+    let currentItem = null;
+    let currentUser = null;
+
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      
+      if (!token || !user) {
+        window.location.href = 'index.html';
+        return null;
+      }
+      
+      return JSON.parse(user);
+    }
+
+    function showAlert(message, type = 'error') {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert alert-${type}`;
+      document.getElementById('alert').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function goBack() {
+      history.back();
+    }
+
+    function toggleMenu() {
+      document.getElementById('dropdownMenu').classList.toggle('hidden');
+    }
+
+    function closeMenu(e) {
+      if (!e || e.target === document.getElementById('dropdownMenu')) {
+        document.getElementById('dropdownMenu').classList.add('hidden');
+      }
+    }
+
+    function editItem() {
+      if (!currentItem) return;
+      sessionStorage.setItem('editItem', JSON.stringify(currentItem));
+      window.location.href = `add-item.html?edit=${currentItem.id}`;
+    }
+
+    function shareItem() {
+      if (!currentItem) return;
+      
+      const text = `ذِكْر: ${currentItem.name}\n${currentItem.description || ''}`;
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'ذِكْر - ' + currentItem.name,
+          text: text
+        });
+      } else {
+        // Fallback: نسخ إلى الحافظة
+        navigator.clipboard.writeText(text);
+        showAlert('✓ تم نسخ المعلومات', 'success');
+      }
+      
+      closeMenu();
+    }
+
+    function copyLocation() {
+      if (!currentItem || !currentItem.location_name) {
+        return showAlert('لا توجد معلومات موقع');
+      }
+      
+      navigator.clipboard.writeText(currentItem.location_name);
+      showAlert('✓ تم نسخ الموقع', 'success');
+      closeMenu();
+    }
+
+    function deleteConfirm() {
+      document.getElementById('deleteModal').classList.remove('hidden');
+      closeMenu();
+    }
+
+    function cancelDelete() {
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    async function confirmDelete() {
+      if (!currentItem) return;
+
+      try {
+        const res = await fetch(`${API_URL}/items/${currentItem.id}`, {
+          method: 'DELETE'
+        });
+
+        if (!res.ok) {
+          return showAlert('خطأ في الحذف');
+        }
+
+        showAlert('✓ تم حذف الغرض بنجاح!', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+
+      } catch (err) {
+        showAlert('خطأ في الاتصال بالسيرفر');
+      }
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function getItemAge(dateString) {
+      const created = new Date(dateString);
+      const now = new Date();
+      const diff = now - created;
+      
+      const seconds = Math.floor(diff / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+
+      if (days > 0) return `${days} يوم`;
+      if (hours > 0) return `${hours} ساعة`;
+      if (minutes > 0) return `${minutes} دقيقة`;
+      return 'للتو';
+    }
+
+    async function loadItem() {
+      if (!itemId) {
+        return showAlert('معرف الغرض غير صحيح');
+      }
+
+      document.getElementById('loading').classList.remove('hidden');
+
+      try {
+        const res = await fetch(`${API_URL}/items/${itemId}`);
+        
+        if (!res.ok) {
+          return showAlert('لم يتم العثور على الغرض');
+        }
+
+        currentItem = await res.json();
+
+        // عرض الصورة
+        if (currentItem.photo_path) {
+          document.getElementById('itemImage').src = `http://localhost:3000${currentItem.photo_path}`;
+        } else {
+          document.getElementById('itemImage').textContent = '📷';
+        }
+
+        // الاسم
+        document.getElementById('itemName').textContent = currentItem.name;
+
+        // التاريخ
+        document.getElementById('createdDate').textContent = formatDate(currentItem.created_at);
+
+        // الفئة
+        if (currentItem.category) {
+          document.getElementById('categoryName').textContent = currentItem.category;
+          document.getElementById('categoryBadge').classList.remove('hidden');
+        }
+
+        // الوصف
+        if (currentItem.description) {
+          document.getElementById('descriptionText').textContent = currentItem.description;
+          document.getElementById('descriptionSection').classList.remove('hidden');
+        }
+
+        // الموقع
+        if (currentItem.location_name) {
+          document.getElementById('locationText').textContent = currentItem.location_name;
+          
+          if (currentItem.latitude && currentItem.longitude) {
+            document.getElementById('mapLink').href = 
+              `https://maps.google.com/?q=${currentItem.latitude},${currentItem.longitude}`;
+          }
+          
+          document.getElementById('locationSection').classList.remove('hidden');
+        }
+
+        // عمر الإدخال
+        document.getElementById('itemAge').textContent = getItemAge(currentItem.created_at);
+
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('content').classList.remove('hidden');
+
+      } catch (err) {
+        document.getElementById('loading').classList.add('hidden');
+        showAlert('خطأ في تحميل البيانات');
+        console.error('Error:', err);
+      }
+    }
+
+    // التهيئة
+    currentUser = checkAuth();
+    if (itemId) {
+      loadItem();
+    }
+  </script>
+</body>
+</html>

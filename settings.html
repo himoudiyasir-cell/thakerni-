@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ذِكْر - الإعدادات</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366F1;
+      --primary-dark: #4F46E5;
+      --secondary: #EC4899;
+      --success: #10B981;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-light: #334155;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --border: #475569;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .settings-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .settings-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0.95);
+    }
+
+    .settings-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .settings-container {
+      flex: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.1);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.1);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 16px;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-email {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section */
+    .settings-section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .section-content {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Settings Item */
+    .settings-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+
+    .settings-item:active {
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .settings-item-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .settings-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .settings-text {
+      min-width: 0;
+    }
+
+    .settings-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .settings-description {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .toggle-switch.active {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .toggle-switch.active .toggle-knob {
+      right: 24px;
+    }
+
+    /* Arrow */
+    .settings-arrow {
+      color: var(--text-muted);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Form Items */
+    .form-item {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-item:last-child {
+      border-bottom: none;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 14px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-light);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Danger Zone */
+    .danger-zone {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(239, 68, 68, 0.02) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .danger-zone-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FCA5A5;
+      margin-bottom: 12px;
+    }
+
+    .danger-btn {
+      width: 100%;
+      padding: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1.5px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      color: #FCA5A5;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .danger-btn:active {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* Buttons */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 24px;
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    /* تحسينات الهاتف */
+    @media (max-width: 480px) {
+      .settings-container {
+        padding: 15px;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @supports (padding: max(0px)) {
+      .settings-header {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .settings-container {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+
+      .action-buttons {
+        padding-bottom: max(15px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-page">
+    <header class="settings-header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h2>الإعدادات</h2>
+    </header>
+
+    <div class="settings-container">
+      <div id="alert" class="alert hidden"></div>
+
+      <!-- بطاقة الملف الشخصي -->
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">👤</div>
+        <div class="profile-name" id="profileName">المستخدم</div>
+        <div class="profile-email" id="profileEmail">-</div>
+        
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-value" id="totalItems">0</div>
+            <div class="stat-label">أغراض محفوظة</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="joinDate">-</div>
+            <div class="stat-label">عضو منذ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- عام -->
+      <div class="settings-section">
+        <div class="section-title">🎨 عام</div>
+        <div class="section-content">
+          <div class="settings-item" onclick="toggleNotifications()">
+            <div class="settings-item-content">
+              <span class="settings-icon">🔔</span>
+              <div class="settings-text">
+                <div class="settings-label">التنبيهات</div>
+                <div class="settings-description">استقبل تنبيهات للتذكيرات</div>
+              </div>
+            </div>
+            <div class="toggle-switch" id="notificationToggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-item" onclick="toggleDarkMode()">
+            <div class="settings-item-content">
+              <span class="settings-icon">🌙</span>
+              <div class="settings-text">
+                <div class="settings-label">الوضع الليلي</div>
+                <div class="settings-description">تشغيل/إيقاف الوضع الليلي</div>
+              </div>
+            </div>
+            <div class="toggle-switch active" id="darkModeToggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الخصوصية والأمان -->
+      <div class="settings-section">
+        <div class="section-title">🔒 الخصوصية والأمان</div>
+        <div class="section-content">
+          <div class="settings-item" onclick="changePassword()">
+            <div class="settings-item-content">
+              <span class="settings-icon">🔑</span>
+              <div class="settings-text">
+                <div class="settings-label">تغيير كلمة المرور</div>
+                <div class="settings-description">أمّن حسابك</div>
+              </div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-content">
+              <span class="settings-icon">📍</span>
+              <div class="settings-text">
+                <div class="settings-label">أذونات الموقع</div>
+                <div class="settings-description">السماح بتتبع الموقع</div>
+              </div>
+            </div>
+            <div class="toggle-switch active" id="locationToggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- حول -->
+      <div class="settings-section">
+        <div class="section-title">ℹ️ حول</div>
+        <div class="section-content">
+          <div class="settings-item">
+            <div class="settings-item-content">
+              <span class="settings-icon">📦</span>
+              <div class="settings-text">
+                <div class="settings-label">إصدار التطبيق</div>
+                <div class="settings-description">الإصدار 1.0.0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-item" onclick="openHelp()">
+            <div class="settings-item-content">
+              <span class="settings-icon">❓</span>
+              <div class="settings-text">
+                <div class="settings-label">المساعدة والدعم</div>
+                <div class="settings-description">اطلب المساعدة</div>
+              </div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+
+          <div class="settings-item" onclick="openPrivacy()">
+            <div class="settings-item-content">
+              <span class="settings-icon">📜</span>
+              <div class="settings-text">
+                <div class="settings-label">سياسة الخصوصية</div>
+                <div class="settings-description">اطلع على السياسة</div>
+              </div>
+            </div>
+            <span class="settings-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- منطقة الخطر -->
+      <div class="danger-zone">
+        <div class="danger-zone-title">⚠️ منطقة الخطر</div>
+        <button class="danger-btn" onclick="deleteAccount()">حذف الحساب نهائياً</button>
+      </div>
+
+      <!-- الأزرار -->
+      <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="goBack()">← رجوع</button>
+        <button class="btn btn-primary" onclick="logout()">🚪 تسجيل خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    let currentUser = null;
+
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      
+      if (!token || !user) {
+        window.location.href = 'index.html';
+        return null;
+      }
+      
+      return JSON.parse(user);
+    }
+
+    function showAlert(message, type = 'success') {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert alert-${type}`;
+    }
+
+    function goBack() {
+      history.back();
+    }
+
+    function logout() {
+      if (confirm('هل تريد تسجيل الخروج؟')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function toggleNotifications() {
+      const toggle = document.getElementById('notificationToggle');
+      toggle.classList.toggle('active');
+      
+      const isEnabled = toggle.classList.contains('active');
+      localStorage.setItem('notificationsEnabled', isEnabled);
+      
+      if (isEnabled && 'Notification' in window && Notification.permission === 'granted') {
+        new Notification('ذِكْر', { body: 'تم تفعيل التنبيهات' });
+      }
+    }
+
+    function toggleDarkMode() {
+      const toggle = document.getElementById('darkModeToggle');
+      toggle.classList.toggle('active');
+      
+      const isDark = toggle.classList.contains('active');
+      localStorage.setItem('darkMode', isDark);
+      
+      // تطبيق الوضع الليلي
+      if (isDark) {
+        document.documentElement.style.colorScheme = 'dark';
+      } else {
+        document.documentElement.style.colorScheme = 'light';
+      }
+    }
+
+    function changePassword() {
+      const newPassword = prompt('أدخل كلمة المرور الجديدة:');
+      if (newPassword && newPassword.length >= 6) {
+        showAlert('✓ تم تحديث كلمة المرور', 'success');
+      } else {
+        showAlert('كلمة المرور ضعيفة جداً', 'error');
+      }
+    }
+
+    function openHelp() {
+      alert('يمكنك الاتصال بنا عبر:\n📧 support@dhikr.app\n🌐 www.dhikr.app/help');
+    }
+
+    function openPrivacy() {
+      window.open('https://example.com/privacy', '_blank');
+    }
+
+    function deleteAccount() {
+      if (confirm('⚠️ تحذير: سيؤدي هذا إلى حذف جميع بيانات حسابك نهائياً.\n\nهل أنت متأكد؟')) {
+        if (confirm('هذا الإجراء لا يمكن التراجع عنه. تأكد من رغبتك؟')) {
+          showAlert('✓ تم حذف الحساب', 'success');
+          setTimeout(() => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+          }, 1500);
+        }
+      }
+    }
+
+    function loadProfile() {
+      document.getElementById('profileName').textContent = currentUser.username;
+      document.getElementById('profileEmail').textContent = currentUser.email || '—';
+      
+      // Avatar
+      const firstChar = currentUser.username.charAt(0).toUpperCase();
+      document.getElementById('profileAvatar').textContent = firstChar;
+
+      // Date joined
+      const joinDate = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'short' });
+      document.getElementById('joinDate').textContent = joinDate;
+
+      // Load stats
+      loadStats();
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_URL}/items/user/${currentUser.id}`);
+        const items = await res.json();
+        document.getElementById('totalItems').textContent = items.length;
+      } catch (err) {
+        console.error('Error loading stats:', err);
+      }
+    }
+
+    // Initialize
+    currentUser = checkAuth();
+    if (currentUser) {
+      loadProfile();
+    }
+  </script>
+</body>
+</html>

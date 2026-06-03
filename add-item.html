@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ذِكْر - إضافة غرض</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366F1;
+      --primary-dark: #4F46E5;
+      --secondary: #EC4899;
+      --accent: #F59E0B;
+      --success: #10B981;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-light: #334155;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --border: #475569;
+      --danger: #EF4444;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .form-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 30px;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .back-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0.95);
+    }
+
+    .page-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.1);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.1);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* قسم الصور */
+    .photo-section {
+      margin-bottom: 25px;
+    }
+
+    .photo-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 15px;
+    }
+
+    .photo-preview {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .photo-preview:hover {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%);
+    }
+
+    .photo-preview:active {
+      transform: scale(0.98);
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .photo-placeholder-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .photo-placeholder-text {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .photo-placeholder-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .photo-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .photo-btn {
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .photo-btn:active {
+      background: var(--surface-light);
+      border-color: var(--primary);
+    }
+
+    .photo-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .photo-action-btn {
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+      flex: 1;
+    }
+
+    .photo-action-btn:active {
+      background: var(--surface-light);
+      border-color: var(--primary);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* قسم المعلومات */
+    .info-section {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .info-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .info-loading {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .location-refresh {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .location-refresh:active {
+      transform: scale(0.9);
+    }
+
+    /* النموذج */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--text);
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-light);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* الأزرار */
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 25px;
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    /* تحسينات الهاتف */
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 15px;
+      }
+
+      .photo-preview {
+        aspect-ratio: 1;
+      }
+
+      .button-group {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        font-size: 16px; /* لتجنب التكبير التلقائي في iOS */
+      }
+    }
+
+    /* Safe Area للأجهزة مثل iPhone X+ */
+    @supports (padding: max(0px)) {
+      .page-header {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .form-container {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+
+      .button-group {
+        padding-bottom: max(15px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-page">
+    <header class="page-header">
+      <button class="back-btn" onclick="history.back()">←</button>
+      <h2>إضافة غرض جديد</h2>
+    </header>
+
+    <div class="form-container">
+      <div id="alert" class="alert hidden"></div>
+
+      <!-- قسم الصور -->
+      <div class="photo-section">
+        <div class="photo-section-title">صورة الغرض</div>
+        <div class="photo-preview" onclick="triggerPhotoInput('camera')">
+          <img id="photoPreview" class="hidden" alt="معاينة الصورة">
+          <div id="photoPlaceholder" class="photo-placeholder">
+            <span class="photo-placeholder-icon">📷</span>
+            <div class="photo-placeholder-text">اضغط لالتقاط صورة</div>
+            <div class="photo-placeholder-hint">أو حدد من الهاتف</div>
+          </div>
+        </div>
+        
+        <div class="photo-actions" id="photoActions" style="display: none;">
+          <button class="photo-action-btn" onclick="triggerPhotoInput('camera')">📷 جديدة</button>
+          <button class="photo-action-btn" onclick="triggerPhotoInput('gallery')">🖼️ من المعرض</button>
+          <button class="photo-action-btn" onclick="clearPhoto()">🗑️ حذف</button>
+        </div>
+      </div>
+
+      <input type="file" id="photoInputCamera" accept="image/*" capture="environment" onchange="handlePhotoSelect(event)">
+      <input type="file" id="photoInputGallery" accept="image/*" onchange="handlePhotoSelect(event)">
+
+      <!-- قسم المعلومات التلقائية -->
+      <div class="info-section">
+        <div class="section-title">معلومات إضافية</div>
+        
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div class="info-content">
+            <div class="info-label">الوقت</div>
+            <div class="info-value" id="timeDisplay">-</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-content">
+            <div class="info-label">الموقع الجغرافي</div>
+            <div class="info-value info-loading" id="locationText">جاري التحديث...</div>
+          </div>
+          <button class="location-refresh" onclick="getLocation()">🔄</button>
+        </div>
+      </div>
+
+      <!-- تفاصيل الغرض -->
+      <div class="form-group">
+        <label>اسم الغرض <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="itemName" 
+          placeholder="مثال: مفاتيح السيارة، محفظتي، نظاراتي..."
+          maxlength="100"
+        >
+      </div>
+
+      <div class="form-group">
+        <label>الفئة</label>
+        <input 
+          type="text" 
+          id="itemCategory" 
+          placeholder="مثال: مفاتيح، محفظة، نظارات..."
+          maxlength="50"
+        >
+      </div>
+
+      <div class="form-group">
+        <label>وصف تفصيلي (اختياري)</label>
+        <textarea 
+          id="itemDesc" 
+          placeholder="أين تركته؟ لون الغرض؟ معلومات مفيدة أخرى؟"
+          maxlength="500"
+          onkeyup="updateCharCount()"
+        ></textarea>
+        <div class="char-count"><span id="charCount">0</span>/500</div>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-secondary" onclick="history.back()">← إلغاء</button>
+        <button class="btn btn-primary" onclick="saveItem()">💾 حفظ الغرض</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    let currentUser = null;
+    let currentLocation = null;
+    let selectedPhoto = null;
+
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      
+      if (!token || !user) {
+        window.location.href = 'index.html';
+        return null;
+      }
+      
+      return JSON.parse(user);
+    }
+
+    function showAlert(message, type = 'error') {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert alert-${type}`;
+    }
+
+    function hideAlert() {
+      document.getElementById('alert').classList.add('hidden');
+    }
+
+    function updateTime() {
+      const now = new Date();
+      document.getElementById('timeDisplay').textContent = now.toLocaleString('ar-SA', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function getLocation() {
+      const locationText = document.getElementById('locationText');
+      
+      if (!navigator.geolocation) {
+        locationText.textContent = '❌ المتصفح لا يدعم تحديد الموقع';
+        return;
+      }
+
+      locationText.textContent = '🔄 جاري التحديث...';
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          currentLocation = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+            accuracy: position.coords.accuracy
+          };
+          
+          const coordText = `${currentLocation.lat.toFixed(6)}, ${currentLocation.lng.toFixed(6)}`;
+          locationText.textContent = `✓ ${coordText}`;
+          
+          // محاولة الحصول على اسم المكان
+          reverseGeocode(currentLocation.lat, currentLocation.lng);
+        },
+        (error) => {
+          locationText.textContent = '❌ تعذر تحديد الموقع';
+          console.error('Geolocation error:', error);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function reverseGeocode(lat, lng) {
+      // استخدام خدمة جغرافية مجانية (اختياري)
+      // يمكن حذفها إذا لم تكن متاحة
+    }
+
+    function triggerPhotoInput(source) {
+      if (source === 'camera') {
+        document.getElementById('photoInputCamera').click();
+      } else {
+        document.getElementById('photoInputGallery').click();
+      }
+    }
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // التحقق من نوع الملف
+      if (!file.type.startsWith('image/')) {
+        showAlert('الرجاء اختيار صورة');
+        return;
+      }
+
+      // التحقق من حجم الملف
+      if (file.size > 5 * 1024 * 1024) {
+        showAlert('حجم الصورة كبير جداً (أقصى 5MB)');
+        return;
+      }
+
+      selectedPhoto = file;
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        const preview = document.getElementById('photoPreview');
+        preview.src = e.target.result;
+        preview.classList.remove('hidden');
+        document.getElementById('photoPlaceholder').classList.add('hidden');
+        document.getElementById('photoActions').style.display = 'flex';
+      };
+      
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto() {
+      selectedPhoto = null;
+      document.getElementById('photoPreview').classList.add('hidden');
+      document.getElementById('photoPlaceholder').classList.remove('hidden');
+      document.getElementById('photoActions').style.display = 'none';
+      document.getElementById('photoInputCamera').value = '';
+      document.getElementById('photoInputGallery').value = '';
+    }
+
+    function updateCharCount() {
+      const text = document.getElementById('itemDesc').value;
+      document.getElementById('charCount').textContent = text.length;
+    }
+
+    async function saveItem() {
+      const name = document.getElementById('itemName').value.trim();
+      const category = document.getElementById('itemCategory').value.trim();
+      const description = document.getElementById('itemDesc').value.trim();
+
+      if (!name) {
+        return showAlert('الرجاء إدخال اسم الغرض');
+      }
+
+      if (name.length < 2) {
+        return showAlert('اسم الغرض قصير جداً');
+      }
+
+      const formData = new FormData();
+      formData.append('userId', currentUser.id);
+      formData.append('name', name);
+      formData.append('category', category);
+      formData.append('description', description);
+      
+      if (selectedPhoto) {
+        formData.append('photo', selectedPhoto);
+      }
+      
+      if (currentLocation) {
+        formData.append('latitude', currentLocation.lat);
+        formData.append('longitude', currentLocation.lng);
+        const coordText = `${currentLocation.lat.toFixed(4)}, ${currentLocation.lng.toFixed(4)}`;
+        formData.append('locationName', coordText);
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/items/add`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json();
+        
+        if (!res.ok) {
+          return showAlert(data.error || 'خطأ في الحفظ');
+        }
+
+        showAlert('✓ تم حفظ الغرض بنجاح!', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+
+      } catch (err) {
+        showAlert('خطأ في الاتصال بالسيرفر');
+        console.error('Save error:', err);
+      }
+    }
+
+    // التهيئة
+    currentUser = checkAuth();
+    updateTime();
+    getLocation();
+
+    // تحديث الوقت كل ثانية
+    setInterval(updateTime, 1000);
+
+    // السماح بالحفظ بالمفتاح Enter (Ctrl+Enter)
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        saveItem();
+      }
+    });
+  </script>
+</body>
+</html>
